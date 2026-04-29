@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import {
   Fit,
   Layout,
@@ -49,12 +50,13 @@ function App() {
   const numBinding = useViewModelInstanceNumber(numPath, viewModelInstance)
   const iconBinding = useViewModelInstanceArtboard(iconPath, viewModelInstance)
 
+  const [selectedIcon, setSelectedIcon] = useState('icon_star')
+
   const hoverValue = hoverBinding.value ?? false
   const iconMoveValue = iconMoveBinding.value ?? false
   const primaryValue = primaryBinding.value ?? 0xff000000
   const buttonNameValue = buttonNameBinding.value ?? ''
   const numValue = numBinding.value ?? 0
-  const iconValue = iconBinding.value?.name ?? 'icon_star'
 
   // RiveのColor（ARGB 32bit整数）をHEXに変換
   const colorToHex = (color) => {
@@ -97,7 +99,9 @@ function App() {
   }
 
   const handleIconChange = (e) => {
-    const artboard = rive?.getArtboard(e.target.value)
+    const newIcon = e.target.value
+    setSelectedIcon(newIcon)
+    const artboard = rive?.getArtboard(newIcon)
     if (artboard) {
       iconBinding.setValue(artboard)
     }
@@ -159,7 +163,7 @@ function App() {
         <div className="control-group">
           <label>
             icon (Artboard):
-            <select value={iconValue} onChange={handleIconChange}>
+            <select value={selectedIcon} onChange={handleIconChange}>
               {iconOptions.map((option) => (
                 <option key={option} value={option}>
                   {option}
